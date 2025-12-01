@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chester Bennington</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" type="image/png" href="logo.png">  
+</head>
+<body>
+  <div class="container">
+    <header class="block block1">
+      <div class="blockX"><h1>One More Light</h1></div>
+      <p>One Step Closer to the Edge</p>
+    </header>
+
+    <aside class="block block2">
+      <h3>Menu</h3>
+      <ul>
+        <li><a href="index.html">Client</a></li>
+        <li><a href="admin.html">Admin</a></li>          
+      </ul>
+    </aside>
+
+    <div class="block block3">
+      <p>Information about an artist</p>
+    </div>
+
+    <div class="block block4">
+      <button id="btn-play" class="js-button" style="background: #e67e22; width: 100%;">▶ ЗАПУСТИТИ АНІМАЦІЮ</button>
+      
+      <div id="results-table" style="margin-top: 20px;"></div>
+    </div>
+
+    <div class="block block6">
+      <p>Chester Bennington</p>
+    </div>
+
+    <div class="block block5">
+      <h3>Main Facts</h3>
+      <ol>
+        <li>Lead vocalist of Linkin Park, known for his combination of melodic singing and screaming.</li>
+        <li>Chester's leadership image and vocals largely defined the sound of the albums "Hybrid Theory" and "Meteora".</li>
+        <li>He had a solo project, Dead by Sunrise, and was temporarily the vocalist for Stone Temple Pilots (2013-2015).</li>
+        <li>Died July 20, 2017 — his contribution to the band's music remains defining.</li>
+      </ol>
+    </div>
+
+    <footer class="block block7">
+      <p>Hybrid Theory Forever</p>
+      <div class="blockY"><h1>LINKIN PARK</h1></div>
+    </footer>
+  </div>
+
+  <div id="work-layer" class="hidden">    
+    <div id="controls">
+        <div class="controls-left">
+            <button id="btn-close" class="js-button danger" style="padding: 5px 10px; font-size: 12px;">✖ Close</button>
+            <span id="log-message" style="margin-left: 10px; font-size: 12px; color: #f1c40f;">Очікування...</span>
+        </div>
+        <div class="controls-right">
+            <button id="btn-start" class="js-button" style="padding: 5px 10px; font-size: 12px;">START</button>
+            <button id="btn-reload" class="js-button hidden" style="padding: 5px 10px; font-size: 12px;">RELOAD</button>
+        </div>
+    </div>
+
+    <div id="anim-box">
+        <div class="anim-bg-top"></div>
+        <div class="anim-bg-bottom"></div>
+
+        <div id="circle-blue" class="game-object"></div>
+        <div id="circle-orange" class="game-object"></div>
+    </div>
+  </div>
+    <script src="animation.js" defer></script>
+</body>
+</html>

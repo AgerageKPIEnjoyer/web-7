@@ -1,0 +1,215 @@
+:root {
+  /* Головна палітра */
+  --color-bg: #121212;
+  --color-text-primary: #f0f0f0;
+  --color-text-secondary: #ccc;
+  --color-link: #216da0;
+  
+  /* Фони блоків */
+  --color-bg-block-header: #121212;
+  --color-bg-block-menu: #222;
+  --color-bg-block-controls: #23272f;
+  --color-bg-block-main: #121629;
+  --color-bg-block-aside: #040817;
+  --color-bg-block-content: #0d042e;
+  --color-bg-block-accent: #312f38;
+
+  /* Кнопки */
+  --color-button-primary-bg: #4a5d7e;
+  --color-button-primary-hover: #5b729e;
+  --color-button-danger-bg: #a02121;
+  --color-button-danger-hover: #c0392b;
+
+  /* Рамки */
+  --color-border-button: #f0f0f0;
+  --color-border-block: transparent;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: Arial, sans-serif;
+}
+
+ul, ol { padding-left: 25px; }
+a { color: var(--color-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.hidden { display: none !important; }
+
+.container {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 250px 1fr 250px;
+  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-areas:
+    "header header  header"
+    "left   center-top   center-top"
+    "left   center-main  right"
+    "left   center-bottom right"
+    "footer footer  footer";
+}
+
+.block1 { grid-area: header; }
+.block2 { grid-area: left; }
+.block3 { grid-area: center-top; }
+.block4 { grid-area: center-main; }
+.block5 { grid-area: right; }
+.block6 { grid-area: center-bottom; }
+.block7 { grid-area: footer; }
+
+.block {
+  padding: 15px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  border: 3px solid var(--color-border-block);
+  transition: border-color 0.3s ease;
+}
+
+.block1, .block7 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: var(--color-bg-block-header);
+}
+
+.block2 { background: var(--color-bg-block-menu); }
+.block3 { background: var(--color-bg-block-controls); text-align: center; font-weight: bold; }
+.block5 { background: var(--color-bg-block-aside); }
+.block6 { background: var(--color-bg-block-content); text-align: center; font-weight: bold; }
+
+/* Центральний блок */
+.block4 {
+  background: var(--color-bg-block-main);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 30px; 
+  gap: 20px;
+  text-align: left; 
+}
+
+/* Декоративні елементи */
+.blockX, .blockY {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--color-bg-block-accent);
+  color: #fff;
+  font-weight: bold;
+}
+
+.block img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.block h3 { font-size: 26px; font-weight: bold; margin-bottom: 20px; text-align: center; }
+.block p { font-size: 18px; line-height: 1.6; font-weight: bold; }
+
+
+.js-button {
+  background-color: var(--color-button-primary-bg);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-button);
+  padding: 10px 15px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.js-button:hover { background-color: var(--color-button-primary-hover); }
+
+
+/* Шар WORK */
+#work-layer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(40vw + 10px);
+  height: calc(80vh + 50px);
+  background: #222;
+  box-shadow: 0 0 0 100vw rgba(0,0,0,0.7);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #555;
+}
+
+/* Панель керування */
+#controls {
+  height: 50px;
+  background: #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  border-bottom: 1px solid #555;
+  flex-shrink: 0;
+}
+.controls-left, .controls-right { display: flex; gap: 10px; align-items: center; }
+
+/* Область анімації */
+#anim-box {
+  width: 40vw;
+  height: 80vh;
+  margin: 0 auto;
+  border: 5px solid blue; 
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.anim-bg-top {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 50%;
+  background-color: #ffb6c1;
+  background-image: url('images/bg1.png');
+  background-repeat: repeat;
+  opacity: 0.8;
+  border-bottom: 2px dashed rgba(0,0,0,0.5);
+}
+
+.anim-bg-bottom {
+  position: absolute;
+  bottom: 0; left: 0; width: 100%; height: 50%;
+  background-color: #9b59b6;
+  background-image: url('images/bg2.png');
+  background-repeat: repeat;
+  opacity: 0.8;
+}
+
+/* Таблиця та Об'єкти */
+#results-table table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; background: #111; }
+#results-table th, #results-table td { border: 1px solid #444; padding: 4px; text-align: left; }
+#results-table th { background: #333; color: #f1c40f; }
+
+.game-object {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  position: absolute;
+  z-index: 10;
+}
+#circle-blue { background-color: blue; box-shadow: 0 0 5px #fff; border: 1px solid white; }
+#circle-orange { background-color: orange; box-shadow: 0 0 5px #fff; border: 1px solid white; }
+
+/* Мобільна адаптація */
+@media (max-width: 850px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-areas: "header" "center-top" "center-main" "center-bottom" "right" "left" "footer";
+  }
+}
